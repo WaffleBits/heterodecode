@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "heterodecode"
+version = "0.1.0"
+description = "Memory-centric LLM decode accelerator research platform"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "WaffleBits"}]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.11"]
+gpu = [
+    "torch>=2.12",
+    "transformers>=5.12",
+    "safetensors>=0.6",
+]
+
+[project.scripts]
+heterodecode-profile = "heterodecode.profiler.traffic:main"
+heterodecode-place = "heterodecode.compiler.placement:main"
+heterodecode-quality = "heterodecode.benchmarks.selective_attention:main"
+heterodecode-lm-quality = "heterodecode.benchmarks.language_model_quality:main"
+heterodecode-gpu-baseline = "heterodecode.benchmarks.gpu_baseline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP"]

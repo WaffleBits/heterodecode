@@ -1,0 +1,105 @@
+{
+  "schema": "heterodecode.execution_plan.v1",
+  "generated_at": "2026-06-14T10:09:45.555749+00:00",
+  "model": {
+    "name": "Qwen/Qwen2.5-1.5B-Instruct",
+    "parameter_count": 1540000000,
+    "hidden_size": 1536,
+    "intermediate_size": 8960,
+    "num_hidden_layers": 28,
+    "num_attention_heads": 12,
+    "num_key_value_heads": 2,
+    "max_position_embeddings": 32768,
+    "vocab_size": 151936
+  },
+  "workload": {
+    "context_tokens": 8192,
+    "batch_size": 1
+  },
+  "hardware": {
+    "local_sram_bytes": 8388608
+  },
+  "strategy": {
+    "name": "compiler-selected",
+    "weight_bits": 8,
+    "kv_bits": 4,
+    "block_size": 64,
+    "selected_block_fraction": 0.25,
+    "summary_bits": 8,
+    "summary_dimensions": 32
+  },
+  "decisions": [
+    {
+      "object_name": "model_weights",
+      "object_kind": "state",
+      "location": "external_memory",
+      "bytes": 1540000000,
+      "rationale": "The complete weight set exceeds local SRAM. Low-precision packed weights reduce external traffic and are staged per operator."
+    },
+    {
+      "object_name": "active_weight_tile",
+      "object_kind": "state",
+      "location": "local_sram",
+      "bytes": 2097152,
+      "rationale": "Double-buffered tiles overlap external-memory reads with vector execution."
+    },
+    {
+      "object_name": "kv_cache",
+      "object_kind": "state",
+      "location": "external_memory",
+      "bytes": 58720256,
+      "rationale": "The full context does not fit in local SRAM. KV blocks remain paged in external memory and only selected blocks are gathered."
+    },
+    {
+      "object_name": "kv_block_summaries",
+      "object_kind": "state",
+      "location": "local_sram",
+      "bytes": 229376,
+      "rationale": "Compact summaries are prioritized for local residency because reading them avoids fetching low-relevance KV blocks."
+    },
+    {
+      "object_name": "decode_working_set",
+      "object_kind": "state",
+      "location": "local_sram",
+      "bytes": 12288,
+      "rationale": "Residual, normalization, and partial-reduction vectors are reused immediately."
+    },
+    {
+      "object_name": "rmsnorm_residual",
+      "object_kind": "operator",
+      "location": "fused_vector_engine",
+      "bytes": 12288,
+      "rationale": "Fusion removes an intermediate external-memory round trip."
+    },
+    {
+      "object_name": "qk_block_scoring",
+      "object_kind": "operator",
+      "location": "kv_selector_engine",
+      "bytes": 229376,
+      "rationale": "A dedicated quantized dot-product path scores summaries before KV gather."
+    },
+    {
+      "object_name": "topk_block_selection",
+      "object_kind": "operator",
+      "location": "kv_selector_engine",
+      "bytes": 0,
+      "rationale": "Streaming insertion top-k avoids materializing and sorting all block scores."
+    },
+    {
+      "object_name": "selected_attention",
+      "object_kind": "operator",
+      "location": "digital_matrix_vector_engine",
+      "bytes": 58720256,
+      "rationale": "Only selected K/V blocks enter the exact attention accumulation path."
+    },
+    {
+      "object_name": "mlp_and_projections",
+      "object_kind": "operator",
+      "location": "digital_matrix_vector_engine",
+      "bytes": 1540000000,
+      "rationale": "Low-precision matrix-vector work stays digital until analog error is validated."
+    }
+  ],
+  "objective": "minimize logical bytes moved per output token subject to local capacity",
+  "claim_boundary": "Placement output is analytical and does not represent measured hardware."
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "capital-france",
+    "prompt": "Reference note: France is a country in western Europe. Its capital is Paris, while Rome is the capital of Italy and Berlin is the capital of Germany. A traveler reviews train schedules, museum hours, weather forecasts, and hotel reservations before answering a geography question. According to the reference note, the capital city of France is",
+    "choices": [" Paris", " Rome", " Berlin", " Madrid"],
+    "answer": 0
+  },
+  {
+    "id": "basic-addition",
+    "prompt": "Reference note: A student places two red counters beside two blue counters. Counting every counter once gives a total of four. The class then discusses subtraction, multiplication, fractions, and several unrelated examples before returning to the original problem. According to the reference note, two plus two equals",
+    "choices": [" four", " five", " six", " seven"],
+    "answer": 0
+  },
+  {
+    "id": "largest-planet",
+    "prompt": "Reference note: Jupiter is the largest planet in the solar system. Mars is smaller and rocky, Venus has a dense atmosphere, and Mercury is closest to the Sun. An astronomy club later discusses telescopes, orbital periods, moons, and launch vehicles. According to the reference note, the largest planet in the solar system is",
+    "choices": [" Jupiter", " Mars", " Venus", " Mercury"],
+    "answer": 0
+  },
+  {
+    "id": "water-freezing",
+    "prompt": "Reference note: At standard atmospheric pressure, pure water freezes at zero degrees Celsius. Fahrenheit and Kelvin use different numerical values for the same physical point. A laboratory checklist then covers glassware, calibration, protective equipment, and data recording. According to the reference note, water freezes at zero degrees",
+    "choices": [" Celsius", " Fahrenheit", " Kelvin", " Rankine"],
+    "answer": 0
+  },
+  {
+    "id": "photosynthesis",
+    "prompt": "Reference note: During photosynthesis, plants use sunlight and absorb carbon dioxide while releasing oxygen. Carbon monoxide, nitrogen, and helium do not fill the same role in this process. A greenhouse report then describes irrigation, soil, temperature, and crop schedules. According to the reference note, plants absorb carbon",
+    "choices": [" dioxide", " monoxide", " nitrogen", " helium"],
+    "answer": 0
+  },
+  {
+    "id": "temperature-opposite",
+    "prompt": "Reference note: In ordinary temperature descriptions, cold is the opposite of hot. Warm describes an intermediate condition, while bright and loud describe light and sound rather than temperature. A vocabulary lesson then reviews nouns, verbs, punctuation, and sentence structure. According to the reference note, the opposite of hot is",
+    "choices": [" cold", " warm", " bright", " loud"],
+    "answer": 0
+  }
+]

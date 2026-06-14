@@ -1,0 +1,2 @@
+"""Decode placement compiler."""
+

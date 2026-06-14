@@ -1,0 +1,591 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-06-14T10:44:40.946681+00:00",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "corpus": "benchmarks/data/quality_corpus.txt",
+  "tasks": "benchmarks/data/quality_tasks.json",
+  "sequence_length": 256,
+  "max_windows": 2,
+  "system": {
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "torch": "2.12.0+cu130"
+  },
+  "cases": [
+    {
+      "policy": "dense-bfloat16",
+      "configuration": null,
+      "perplexity": 77.17204548923858,
+      "evaluated_tokens": 423,
+      "task_accuracy": 1.0,
+      "task_correct": 6,
+      "task_total": 6,
+      "task_details": [
+        {
+          "id": "capital-france",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "basic-addition",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "largest-planet",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "water-freezing",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "photosynthesis",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "temperature-opposite",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        }
+      ],
+      "elapsed_seconds": 0.9489523270000007,
+      "peak_cuda_memory_bytes": 5018088448,
+      "quality_delta": {
+        "perplexity_increase_percent": 0.0,
+        "task_accuracy_delta": 0.0
+      }
+    },
+    {
+      "policy": "dense-int16-parity",
+      "configuration": {
+        "name": "dense-int16-parity",
+        "kv_bits": 16,
+        "selected_block_fraction": 1.0,
+        "block_size": 32
+      },
+      "perplexity": 77.17204548923858,
+      "evaluated_tokens": 423,
+      "task_accuracy": 1.0,
+      "task_correct": 6,
+      "task_total": 6,
+      "task_details": [
+        {
+          "id": "capital-france",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "basic-addition",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "largest-planet",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "water-freezing",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "photosynthesis",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "temperature-opposite",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        }
+      ],
+      "elapsed_seconds": 0.12898329500001182,
+      "peak_cuda_memory_bytes": 5018088448,
+      "quality_delta": {
+        "perplexity_increase_percent": 0.0,
+        "task_accuracy_delta": 0.0
+      }
+    },
+    {
+      "policy": "dense-int8-kv",
+      "configuration": {
+        "name": "dense-int8-kv",
+        "kv_bits": 8,
+        "selected_block_fraction": 1.0,
+        "block_size": 32
+      },
+      "perplexity": 81.33402330504452,
+      "evaluated_tokens": 423,
+      "task_accuracy": 1.0,
+      "task_correct": 6,
+      "task_total": 6,
+      "task_details": [
+        {
+          "id": "capital-france",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "basic-addition",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "largest-planet",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "water-freezing",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "photosynthesis",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "temperature-opposite",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        }
+      ],
+      "elapsed_seconds": 0.21105071400000952,
+      "peak_cuda_memory_bytes": 5018088448,
+      "quality_delta": {
+        "perplexity_increase_percent": 5.393116,
+        "task_accuracy_delta": 0.0
+      }
+    },
+    {
+      "policy": "dense-int4-kv",
+      "configuration": {
+        "name": "dense-int4-kv",
+        "kv_bits": 4,
+        "selected_block_fraction": 1.0,
+        "block_size": 32
+      },
+      "perplexity": 30982.79328989265,
+      "evaluated_tokens": 423,
+      "task_accuracy": 0.8333333333333334,
+      "task_correct": 5,
+      "task_total": 6,
+      "task_details": [
+        {
+          "id": "capital-france",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "basic-addition",
+          "predicted_choice": 1,
+          "expected_choice": 0,
+          "correct": false
+        },
+        {
+          "id": "largest-planet",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "water-freezing",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "photosynthesis",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "temperature-opposite",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        }
+      ],
+      "elapsed_seconds": 0.13843510800001013,
+      "peak_cuda_memory_bytes": 5018088448,
+      "quality_delta": {
+        "perplexity_increase_percent": 40047.689612,
+        "task_accuracy_delta": -0.166667
+      }
+    },
+    {
+      "policy": "selective-int8-kv-25pct",
+      "configuration": {
+        "name": "selective-int8-kv-25pct",
+        "kv_bits": 8,
+        "selected_block_fraction": 0.25,
+        "block_size": 32
+      },
+      "perplexity": 275.171128419207,
+      "evaluated_tokens": 423,
+      "task_accuracy": 0.8333333333333334,
+      "task_correct": 5,
+      "task_total": 6,
+      "task_details": [
+        {
+          "id": "capital-france",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "basic-addition",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "largest-planet",
+          "predicted_choice": 2,
+          "expected_choice": 0,
+          "correct": false
+        },
+        {
+          "id": "water-freezing",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "photosynthesis",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "temperature-opposite",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        }
+      ],
+      "elapsed_seconds": 0.4525067029999832,
+      "peak_cuda_memory_bytes": 5018088448,
+      "quality_delta": {
+        "perplexity_increase_percent": 256.568401,
+        "task_accuracy_delta": -0.166667
+      }
+    },
+    {
+      "policy": "selective-int4-kv-25pct",
+      "configuration": {
+        "name": "selective-int4-kv-25pct",
+        "kv_bits": 4,
+        "selected_block_fraction": 0.25,
+        "block_size": 32
+      },
+      "perplexity": 29957.10000693098,
+      "evaluated_tokens": 423,
+      "task_accuracy": 0.5,
+      "task_correct": 3,
+      "task_total": 6,
+      "task_details": [
+        {
+          "id": "capital-france",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "basic-addition",
+          "predicted_choice": 1,
+          "expected_choice": 0,
+          "correct": false
+        },
+        {
+          "id": "largest-planet",
+          "predicted_choice": 2,
+          "expected_choice": 0,
+          "correct": false
+        },
+        {
+          "id": "water-freezing",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "photosynthesis",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "temperature-opposite",
+          "predicted_choice": 2,
+          "expected_choice": 0,
+          "correct": false
+        }
+      ],
+      "elapsed_seconds": 0.1540460669999959,
+      "peak_cuda_memory_bytes": 5018088448,
+      "quality_delta": {
+        "perplexity_increase_percent": 38718.590096,
+        "task_accuracy_delta": -0.5
+      }
+    },
+    {
+      "policy": "selective-int8-kv-50pct",
+      "configuration": {
+        "name": "selective-int8-kv-50pct",
+        "kv_bits": 8,
+        "selected_block_fraction": 0.5,
+        "block_size": 32
+      },
+      "perplexity": 105.14517356251099,
+      "evaluated_tokens": 423,
+      "task_accuracy": 1.0,
+      "task_correct": 6,
+      "task_total": 6,
+      "task_details": [
+        {
+          "id": "capital-france",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "basic-addition",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "largest-planet",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "water-freezing",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "photosynthesis",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "temperature-opposite",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        }
+      ],
+      "elapsed_seconds": 0.17116445599998542,
+      "peak_cuda_memory_bytes": 5018088448,
+      "quality_delta": {
+        "perplexity_increase_percent": 36.247747,
+        "task_accuracy_delta": 0.0
+      }
+    },
+    {
+      "policy": "selective-int4-kv-50pct",
+      "configuration": {
+        "name": "selective-int4-kv-50pct",
+        "kv_bits": 4,
+        "selected_block_fraction": 0.5,
+        "block_size": 32
+      },
+      "perplexity": 27003.497914772986,
+      "evaluated_tokens": 423,
+      "task_accuracy": 0.8333333333333334,
+      "task_correct": 5,
+      "task_total": 6,
+      "task_details": [
+        {
+          "id": "capital-france",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "basic-addition",
+          "predicted_choice": 1,
+          "expected_choice": 0,
+          "correct": false
+        },
+        {
+          "id": "largest-planet",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "water-freezing",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "photosynthesis",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "temperature-opposite",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        }
+      ],
+      "elapsed_seconds": 0.15400011600002017,
+      "peak_cuda_memory_bytes": 5018088448,
+      "quality_delta": {
+        "perplexity_increase_percent": 34891.294767,
+        "task_accuracy_delta": -0.166667
+      }
+    },
+    {
+      "policy": "selective-int8-kv-75pct",
+      "configuration": {
+        "name": "selective-int8-kv-75pct",
+        "kv_bits": 8,
+        "selected_block_fraction": 0.75,
+        "block_size": 32
+      },
+      "perplexity": 88.10150199734007,
+      "evaluated_tokens": 423,
+      "task_accuracy": 1.0,
+      "task_correct": 6,
+      "task_total": 6,
+      "task_details": [
+        {
+          "id": "capital-france",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "basic-addition",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "largest-planet",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "water-freezing",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "photosynthesis",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "temperature-opposite",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        }
+      ],
+      "elapsed_seconds": 0.14569102699999803,
+      "peak_cuda_memory_bytes": 5018088448,
+      "quality_delta": {
+        "perplexity_increase_percent": 14.162455,
+        "task_accuracy_delta": 0.0
+      }
+    },
+    {
+      "policy": "selective-int4-kv-75pct",
+      "configuration": {
+        "name": "selective-int4-kv-75pct",
+        "kv_bits": 4,
+        "selected_block_fraction": 0.75,
+        "block_size": 32
+      },
+      "perplexity": 27611.39165342943,
+      "evaluated_tokens": 423,
+      "task_accuracy": 0.8333333333333334,
+      "task_correct": 5,
+      "task_total": 6,
+      "task_details": [
+        {
+          "id": "capital-france",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "basic-addition",
+          "predicted_choice": 1,
+          "expected_choice": 0,
+          "correct": false
+        },
+        {
+          "id": "largest-planet",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "water-freezing",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "photosynthesis",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        },
+        {
+          "id": "temperature-opposite",
+          "predicted_choice": 0,
+          "expected_choice": 0,
+          "correct": true
+        }
+      ],
+      "elapsed_seconds": 0.14928269699998964,
+      "peak_cuda_memory_bytes": 5018088448,
+      "quality_delta": {
+        "perplexity_increase_percent": 35679.007124,
+        "task_accuracy_delta": -0.166667
+      }
+    }
+  ],
+  "claim_boundary": "This is model-level evidence on a small checked corpus and task fixture, not a standard benchmark-suite or production-quality claim."
+}

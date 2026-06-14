@@ -1,0 +1,40 @@
+Efficient language model inference is often limited by memory movement rather
+than arithmetic throughput. During autoregressive decoding, each generated
+token reads model weights and a growing key-value cache. The workload therefore
+changes with context length, batch size, numerical precision, and cache
+organization.
+
+A selective cache policy must preserve the information needed by attention
+while avoiding unnecessary reads. Block summaries can provide a compact signal
+for choosing which cached regions deserve exact processing. Such a predictor is
+useful only when its quality is tested against dense attention and when failure
+cases remain visible.
+
+Hardware and software should share one execution plan. The compiler describes
+where state lives, the memory model accounts for logical traffic, GPU kernels
+establish a measured baseline, and RTL implements a narrow primitive with exact
+performance counters. Physical measurements must record the board, clock,
+bitstream, input vectors, trial count, latency samples, and power samples.
+
+Analytical projections are valuable for comparing architecture choices, but
+they are not substitutes for hardware counters or board measurements. A
+credible report labels assumptions, publishes raw artifacts, and avoids claims
+about cache behavior, energy efficiency, or model quality that the experiment
+did not directly establish.
+
+Low-precision arithmetic reduces storage and transfer cost, but quantization
+error can accumulate through a model. Four-bit and eight-bit cache values must
+therefore be evaluated at model level as well as in isolated vector tests.
+Perplexity and task accuracy provide complementary views of degradation on a
+fixed, identified evaluation fixture.
+
+The first accelerator milestone should be small enough to verify completely. A
+host can load a query vector and cached key summaries, start the selector, and
+receive the highest-scoring block identifiers. The same vectors should run
+through a Python oracle, RTL simulation, and eventually a programmed FPGA.
+
+Commercial decisions require evidence beyond a technical demonstration.
+Customer interviews should identify model sizes, context lengths, batching
+policies, latency objectives, deployment constraints, and acceptable quality
+loss. Compliance, intellectual property, and outside-activity obligations must
+be handled before fundraising or defense-related business activity begins.

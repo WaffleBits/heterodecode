@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y iverilog
+      - run: python -m pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest
+      - run: python -m compileall -q src tests
+      - run: heterodecode-profile --output artifacts/ci-traffic.json
+      - run: heterodecode-place --output artifacts/ci-plan.json
+      - run: heterodecode-quality --trials 2 --context 64 --head-dim 16 --output artifacts/ci-quality.json
